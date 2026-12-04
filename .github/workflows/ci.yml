@@ -1,0 +1,25 @@
+name: CI - lint et artefact
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout du code
+        uses: actions/checkout@v5
+      - name: installer Nodejs
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: installer les dépendances
+        run: npm install
+      - name: Exécuter le lint
+        run: npm run lint
+      - name: Créer l'artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: projet-artefact
+          path: .
