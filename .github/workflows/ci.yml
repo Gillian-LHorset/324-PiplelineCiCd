@@ -1,0 +1,39 @@
+name: CI - extension Firefox et Chrome
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v5
+      - name: Installer NodeJS
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Installer les dépendances
+        run: npm install
+      - name: Audit de sécurité des dépendances
+        run: npm audit --audit-level=high
+      - name: Vérification TypeScript
+        run: npm run compile
+      - name: Linter le code
+        run: npm run lint:check
+      - name: Builder pour Chrome
+        run: npm run build
+      - name: Builder pour Firefox
+        run: npm run build:firefox
+      - name: Artefact Firefox
+        uses: actions/upload-artifact@v4
+        with:
+          name: firefox-extension
+          path: .output/firefox-mv2
+      - name: Artefact Chrome
+        uses: actions/upload-artifact@v4
+        with:
+          name: chrome-extension
+          path: .output/chrome-mv3
