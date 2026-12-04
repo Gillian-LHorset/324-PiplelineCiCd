@@ -13,7 +13,7 @@ jobs:
       - name: installer Nodejs
         uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 24
       - name: installer les dépendances
         run: npm install
       - name: Exécuter le lint
