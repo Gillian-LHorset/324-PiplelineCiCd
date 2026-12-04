@@ -1,0 +1,28 @@
+name: Versioning manuel
+
+on:
+  workflow_dispatch:
+    inputs:
+      increment:
+        description: "Type d'incrément"
+        required: true
+        default: patch
+        type: choice
+        options:
+          - major
+          - minor
+          - patch
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout complet avec tags
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Incrémenter et créer le tag
+        uses: mathieudutour/github-tag-action@v6.2
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          default_bump: ${{ github.event.inputs.increment }}
