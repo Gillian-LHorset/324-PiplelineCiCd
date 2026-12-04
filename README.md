@@ -1,109 +1,112 @@
-# Background Color Addon
+[![version](https://img.shields.io/badge/version-0.0.1-blue?style=for-the-badge)](https://www.npmjs.com/package/addon-background-color-wxt)
+[![node](https://img.shields.io/badge/node->=22-brightgreen?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![wxt](https://img.shields.io/badge/wxt-0.20.5-lightgrey?style=for-the-badge&logo=firefoxbrowser&logoColor=black)](https://wxt.dev/)
+[![typescript](https://img.shields.io/badge/typescript-5.9.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![react](https://img.shields.io/badge/React-19.1.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 
-Extension Firefox construite avec le framework [WXT](https://wxt.dev) et le
-module React (`@wxt-dev/module-react`). Elle permet de changer la couleur de
-fond des pages web visitées depuis un popup React : palette de couleurs
-prédéfinies, sélecteur de couleur libre, persistance via l'API `storage` et
-bouton de réinitialisation.
+# Addon Background Changer
 
-## Prérequis
+This repository contains a small browser extension (built with wxt + React) that demonstrates changing the page background color from a popup.
 
-- Node.js >= 22 (Node 24 recommandé)
-- npm
-- Firefox >= 109
+## Aperçu
 
-## Installation des dépendances
+<p align="center">
+  <img src="docs/preview.png" width="50%" alt="Aperçu du projet" />
+</p>
+
+
+## Quick install
+
+Requirements
+- Node.js (LTS recommended)
+- npm (comes with Node.js)
+
+Install dependencies:
 
 ```bash
+# from the project directory
 npm install
 ```
 
-## Mode développement
+> Note: the project runs `wxt prepare` automatically after install via the `postinstall` script.
+
+## Local development
+
+Run the development server with hot reload for the browser:
 
 ```bash
 npm run dev
 ```
 
-WXT lance un serveur de développement et reconstruit l'extension à chaque
-modification. Le build de développement se trouve dans `.output/firefox-mv3/`.
-
-## Charger l'extension temporairement dans Firefox
-
-1. Ouvrez Firefox et rendez-vous sur `about:debugging#/runtime/this-firefox`.
-2. Cliquez sur **« Charger un module complémentaire temporaire… »**
-   (*Load Temporary Add-on…*).
-3. Sélectionnez le fichier `manifest.json` situé dans le dossier de sortie,
-   par exemple `.output/firefox-mv3/manifest.json`.
-4. L'icône de l'extension apparaît dans la barre d'outils : cliquez dessus
-   pour ouvrir le popup, choisissez une couleur et la page active change de
-   couleur de fond. La couleur persiste après redémarrage du navigateur.
-
-> Astuce : en mode dev, utilisez l'icône de rechargement de WXT dans
-> `about:debugging` pour recharger l'extension après chaque modification.
-
-## Build de production
+- To run specifically with Firefox during development:
 
 ```bash
-# Build pour le navigateur par défaut (Chrome MV3)
+npm run dev:firefox
+```
+
+`npm run dev` will start the wxt dev flow. For Chromium-based browsers you can open the extension UI in the browser that wxt launches, or load the unpacked extension from the output folder (see next section).
+
+## Build
+
+Build a production bundle:
+
+```bash
 npm run build
-
-# Build pour Firefox (sortie dans .output/firefox-mv3/)
-npm run build:firefox
 ```
 
-Pour empaqueter l'extension en `.zip` (envoi sur addons.mozilla.org) :
+This produces the built extension in `.output/extension` by default.
+
+## Create distributable ZIP / package
+
+- Create a ZIP suitable for uploading to the Chrome Web Store (or for manual distribution):
 
 ```bash
-npx wxt zip --browser firefox
+npm run zip
 ```
 
-## Autres scripts
-
-| Script               | Description                                        |
-| -------------------- | -------------------------------------------------- |
-| `npm run dev`        | Serveur de dev WXT (rechargement à chaud)          |
-| `npm run build`      | Build de production (navigateur par défaut)        |
-| `npm run build:firefox` | Build de production pour Firefox                |
-| `npm run compile`    | `wxt prepare` : génère les types/`.wxt` du projet |
-| `npm run lint`       | ESLint sur tout le projet                          |
-
-## Structure du projet
-
-```
-├── assets/                  # Sources SVG des icônes
-│   ├── icon-16.svg
-│   └── icon-32.svg
-├── public/                  # Fichiers copiés tels quels à la racine du build
-│   ├── icon-16.png          # Icône 16x16 (générée depuis assets/icon-16.svg)
-│   └── icon-32.png          # Icône 32x32 (générée depuis assets/icon-32.svg)
-├── entrypoints/
-│   ├── content.content.js   # Content script : applique la couleur à la page
-│   └── popup/               # Popup React de la barre d'outils
-│       ├── index.html
-│       ├── main.jsx         # Point d'entrée React
-│       ├── App.jsx          # Palette, sélecteur de couleur, réinitialisation
-│       └── style.css
-├── wxt.config.ts            # Config WXT : module React + manifest
-├── eslint.config.mjs        # Config ESLint (flat config)
-└── package.json
-```
-
-Pour régénérer les icônes PNG depuis les SVG :
+- Build a packaged artifact for Firefox (uses web-ext to produce an XPI under `dist-artifacts`):
 
 ```bash
-convert -background none -depth 8 assets/icon-16.svg -resize 16x16 public/icon-16.png
-convert -background none -depth 8 assets/icon-32.svg -resize 32x32 public/icon-32.png
+npm run pack:zip
 ```
 
-## Fonctionnement
+## Load the extension locally (Chrome / Edge)
 
-1. Le popup (`entrypoints/popup/`) envoie un message à l'onglet actif via
-   `browser.tabs.sendMessage` et sauvegarde la couleur avec
-   `browser.storage.local`.
-2. Le content script (`entrypoints/content.content.js`) écoute ces messages
-   et injecte une balise `<style>` qui applique `background-color` à `html`
-   et `body`.
-3. Au chargement de chaque page, le content script relit la couleur
-   sauvegardée et la réapplique (persistance entre les sessions).
-4. **Réinitialiser** supprime la balise injectée (la page retrouve sa
-   couleur d'origine) et efface la valeur stockée.
+1. Build the project: `npm run build`
+2. Open Chrome and visit `chrome://extensions`
+3. Enable "Developer mode" (top-right)
+4. Click "Load unpacked" and choose the `.output/extension` folder from the project root
+
+The extension will appear in the toolbar. Click its icon to open the popup and use the UI to change the page background color.
+
+## Debugging in Firefox
+
+You can run `npm run dev:firefox` to launch a Firefox instance with the extension loaded for development. To load a built extension in Firefox manually, use `npm run pack:zip` then upload or load the produced XPI from `dist-artifacts`.
+
+## Usage
+
+1. Open any webpage.
+2. Click the extension icon in the browser toolbar.
+3. Use the popup controls to pick or apply a new background color. The content script will change the page background accordingly.
+
+## Deploy / Publish
+
+- Chrome Web Store: build and zip (`npm run zip`) and follow the Chrome Web Store developer dashboard to upload the ZIP and publish.
+- Mozilla Add-ons (AMO): use `npm run pack:zip` to create an XPI and follow the Mozilla Add-ons site to submit and publish.
+
+Each store requires a developer account and metadata (screenshots, description, policy compliance). Follow their submission guides for signing and review.
+
+## Troubleshooting
+
+- If `npm run dev` or `npm run build` fails, ensure Node.js and npm are installed and up-to-date. Consult the terminal output for specific errors.
+- If the extension doesn't appear after loading the unpacked folder, make sure you selected the `.output/extension` directory created by `npm run build`.
+
+## Useful scripts
+
+- `npm run dev` — start development server (wxt dev)
+- `npm run dev:firefox` — run dev session using Firefox
+- `npm run build` — build production extension into `.output/extension`
+- `npm run zip` — create a ZIP distributable
+- `npm run pack:zip` — build and create artifacts for Firefox (via web-ext)
+- `npm run compile` — type-check the TypeScript without emitting files
+
