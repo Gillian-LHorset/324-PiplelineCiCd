@@ -7,3 +7,17 @@ jobs:
     steps:
       - name: 1) Message de bienvenue
         run: echo "Bienvenue dans mon premier workflow GitHub Actions !"
+      - name: 2) Afficher la date du système
+        run: date
+      - name: 3) Afficher le répertoire courant
+        run: pwd
+      - name: 4.a) Checkout du code source
+        uses: actions/checkout@v5
+      - name: 4.b) Lister les fichiers du projet
+        run: ls -al
+      - name: 5.a) Créer un fichier de test
+        run: echo "Fichier créé par GitHub Actions" > testfile.txt
+      - name: 5.b) Vérifier que le fichier existe
+        run: ls -al
+      - name: 5.c) Afficher le contenu du fichier
+        run: cat testfile.txt
