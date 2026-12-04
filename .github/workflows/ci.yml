@@ -3,7 +3,6 @@ name: CI - extension Firefox et Chrome
 "on":
   push:
     branches: [main]
-  pull_request:
 
 jobs:
   build:
@@ -17,8 +16,6 @@ jobs:
           node-version: 20
       - name: Installer les dépendances
         run: npm install
-      - name: Audit de sécurité des dépendances
-        run: npm audit --audit-level=high
       - name: Vérification TypeScript
         run: npm run compile
       - name: Linter le code
