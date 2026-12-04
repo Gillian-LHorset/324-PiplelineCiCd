@@ -1,0 +1,88 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  background: #1e1f24;
+  color: #f0f0f0;
+}
+
+.popup {
+  width: 260px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+h1 {
+  font-size: 15px;
+  margin: 0;
+  text-align: center;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.swatch {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.swatch.selected {
+  border-color: #ffffff;
+  outline: 2px solid #4a90d9;
+}
+
+.custom-color {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  gap: 8px;
+}
+
+.custom-color input[type='color'] {
+  width: 48px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.current {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+  color: #b8b8b8;
+}
+
+.reset {
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: #c0392b;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset:hover {
+  background: #e74c3c;
+}

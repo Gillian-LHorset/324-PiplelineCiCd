@@ -1,0 +1,26 @@
+{
+  "name": "background-color-addon",
+  "description": "Extension Firefox (WXT + React) qui permet de changer la couleur de fond des pages web.",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "build:firefox": "wxt build --browser firefox --mv3",
+    "compile": "wxt prepare",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@wxt-dev/module-react": "^1.2.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^16.4.0",
+    "wxt": "^0.21.5"
+  }
+}
